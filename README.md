@@ -1,6 +1,6 @@
 # 🎬 TanawTa
 
-A premium, Netflix-inspired movie and TV show streaming platform built with **Vanilla JavaScript** and **Vite**. Browse thousands of titles, watch instantly via embedded players, and manage your personal watchlist — all for free, no account required.
+A fast, modern streaming experience for discovering and watching movies and TV shows. Built with Vanilla JavaScript and Vite, it lets you explore a wide library of titles, play content instantly through embedded players, and save your favorites to a personal watchlist — no sign-up required, just open and watch.
 
 ![TanawTa](https://img.shields.io/badge/Status-Active-brightgreen) ![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?logo=vite) ![License](https://img.shields.io/badge/License-MIT-blue)
 
