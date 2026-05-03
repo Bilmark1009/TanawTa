@@ -86,6 +86,10 @@ export function openModal(item) {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="${inWatchlist ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           ${inWatchlist ? 'In Watchlist' : 'Watchlist'}
         </button>
+        <button class="btn btn-secondary" id="modal-trailer-btn" style="display:none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 15l5.19-3L10 9v6z"/><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM5 19V5h14v14H5z"/></svg>
+          Trailer
+        </button>
       </div>
     </div>
   `;
@@ -155,6 +159,16 @@ export function openModal(item) {
         const genresEl = document.getElementById('modal-genres');
         genresEl.innerHTML = meta.genres.map(g => `<span class="modal-genre-tag">${g}</span>`).join('');
       }
+
+      // Trailer
+      const trailer = meta.trailerStreams?.find(t => t.ytId) || meta.trailers?.find(t => t.type === 'Trailer');
+      const trailerId = trailer?.ytId || trailer?.source;
+      
+      if (trailerId) {
+        const trailerBtn = document.getElementById('modal-trailer-btn');
+        trailerBtn.style.display = 'inline-flex';
+        trailerBtn.onclick = () => openTrailerModal(trailerId);
+      }
     });
   } else {
     // No IMDB ID — just show what we have
@@ -166,4 +180,20 @@ export function closeModal() {
   if (!modalEl) return;
   modalEl.classList.remove('open');
   document.body.style.overflow = '';
+}
+
+function openTrailerModal(ytId) {
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay open';
+  overlay.style.zIndex = '3000';
+  overlay.innerHTML = `
+    <div class="modal-content" style="max-width:900px;aspect-ratio:16/9;background:#000;padding:0;overflow:hidden">
+      <button class="modal-close" style="top:10px;right:10px;background:rgba(0,0,0,0.8)" onclick="this.parentElement.parentElement.remove()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <iframe width="100%" height="100%" src="https://www.youtube.com/embed/${ytId}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  `;
+  overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
+  document.body.appendChild(overlay);
 }

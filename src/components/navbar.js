@@ -24,6 +24,9 @@ export function renderNavbar() {
             <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input type="text" class="search-input" id="nav-search-input" placeholder="Search..." autocomplete="off" />
           </div>
+          <button type="button" class="search-close-mobile" id="search-close-mobile">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
         </form>
         <div class="navbar-right-group">
           <button class="mobile-search-btn" id="mobile-search-btn" aria-label="Search">
@@ -42,10 +45,18 @@ export function renderNavbar() {
   const links = document.getElementById('nav-links');
   toggle.addEventListener('click', () => links.classList.toggle('open'));
 
-  // Mobile search button
+  // Mobile search toggle
   const mobileSearchBtn = document.getElementById('mobile-search-btn');
+  const searchForm = document.getElementById('navbar-search');
+  const searchCloseMobile = document.getElementById('search-close-mobile');
+  const searchInput = document.getElementById('nav-search-input');
+
   mobileSearchBtn.addEventListener('click', () => {
-    window.location.hash = '#/search/';
+    searchForm.classList.add('mobile-active');
+    searchInput.focus();
+  });
+  searchCloseMobile.addEventListener('click', () => {
+    searchForm.classList.remove('mobile-active');
   });
 
   // Active link highlight
@@ -60,16 +71,14 @@ export function renderNavbar() {
   window.addEventListener('hashchange', updateActive);
   updateActive();
 
-  // Search
-  const searchForm = document.getElementById('navbar-search');
-  const searchInput = document.getElementById('nav-search-input');
-
+  // Search submission
   searchForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const query = searchInput.value.trim();
     if (query.length >= 2) {
       window.location.hash = `#/search/${encodeURIComponent(query)}`;
       searchInput.blur();
+      searchForm.classList.remove('mobile-active');
     }
   });
 

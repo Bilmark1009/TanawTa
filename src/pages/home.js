@@ -1,6 +1,7 @@
 import { fetchLatestMovies, fetchLatestTVShows } from '../api.js';
 import { createContentRow } from '../components/row.js';
 import { createSkeletonCards, optimizePoster } from '../components/card.js';
+import { getHistory } from '../storage.js';
 
 function createHeroSlider(heroMovies) {
   let currentIndex = 0;
@@ -154,6 +155,13 @@ export async function renderHome(container) {
     if (heroPool.length > 0) {
       const slider = createHeroSlider(heroPool);
       container.appendChild(slider);
+    }
+
+    // Continue Watching Row (Local Storage)
+    const history = getHistory();
+    if (history && history.length > 0) {
+      const historyRow = createContentRow('⏱️ Continue Watching', history.slice(0, 15), null);
+      container.appendChild(historyRow);
     }
 
     // Content rows
